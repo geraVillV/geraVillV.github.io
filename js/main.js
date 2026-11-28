@@ -2,9 +2,11 @@
   const translations = window.translations;
   const buttons = document.querySelectorAll('[data-lang]');
   const metaDescription = document.querySelector('meta[name="description"]');
+  const cvDownload = document.querySelector('.cv-download');
+  let cvCheck = 0;
 
   function setLanguage(language) {
-    const lang = translations[language] ? language : 'es';
+    const lang = translations[language] ? language : 'en';
     const copy = translations[lang];
     document.documentElement.lang = lang;
     document.title = copy.title;
@@ -18,12 +20,22 @@
     document.querySelectorAll('[data-i18n-alt]').forEach((element) => {
       element.alt = copy[element.dataset.i18nAlt];
     });
+    const cvFile = copy.cvFile;
+    const check = ++cvCheck;
+    cvDownload.hidden = true;
+    cvDownload.href = `assets/cv/${cvFile}`;
+    cvDownload.download = cvFile;
+    fetch(cvDownload.href, { method: 'HEAD' }).then((response) => {
+      if (check === cvCheck && response.ok && (response.headers.get('content-type') || '').toLowerCase().includes('pdf')) {
+        cvDownload.hidden = false;
+      }
+    }).catch(() => {});
     buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.lang === lang)));
     try { localStorage.setItem('portfolio-language', lang); } catch (_) { /* Storage may be unavailable. */ }
   }
 
-  let savedLanguage = 'es';
-  try { savedLanguage = localStorage.getItem('portfolio-language') || 'es'; } catch (_) { /* Use Spanish. */ }
+  let savedLanguage = 'en';
+  try { savedLanguage = localStorage.getItem('portfolio-language') || 'en'; } catch (_) { /* Use English. */ }
   setLanguage(savedLanguage);
   buttons.forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
   document.getElementById('year').textContent = new Date().getFullYear();
@@ -84,11 +96,4 @@
     updateActiveSection();
   });
   profilePhoto.src = 'assets/images/profile.webp';
-
-  // Once assets/cv.pdf exists, the link becomes visible automatically.
-  fetch('assets/cv.pdf', { method: 'HEAD' }).then((response) => {
-    if (response.ok && (response.headers.get('content-type') || '').toLowerCase().includes('pdf')) {
-      document.querySelector('.cv-link').hidden = false;
-    }
-  }).catch(() => {});
 })();

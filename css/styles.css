@@ -132,7 +132,7 @@ h1,h2,h3 {
 }
 
 h1 {
-  font-size:clamp(2.835rem,4.5vw,4.5rem);
+  font-size:clamp(2.4rem,4.2vw,4rem);
   margin-bottom:1.15rem;
   font-weight:700
 }
@@ -191,28 +191,8 @@ h1 {
   background:var(--teal)
 }
 
-.cv-link {
-  font:600 .86rem 'Space Grotesk',Arial,sans-serif;
-  color:var(--ink);
-  transition:color .2s ease
-}
-
-.cv-link:hover {
-  color:var(--teal)
-}
-
 .contact-links span {
   color:var(--teal)
-}
-
-.cv-link {
-  display:inline-block;
-  margin-top:auto;
-  padding-top:2rem
-}
-
-.cv-link[hidden] {
-  display:none
 }
 
 main {
@@ -441,6 +421,34 @@ section>p,.about-copy {
   transform:translateY(-2px)
 }
 
+.cv-download {
+  display:inline-flex;
+  align-items:center;
+  gap:.65rem;
+  margin-top:.9rem;
+  padding:.65rem 1rem;
+  border:1px solid #D8D0C2;
+  border-radius:7px;
+  background:#FFFDF8;
+  color:#243746;
+  font-weight:600;
+  transition:border-color .2s ease
+}
+
+.cv-download:hover {
+  border-color:#2A9D8F
+}
+
+.cv-download[hidden] {
+  display:none
+}
+
+.cv-download svg {
+  width:21px;
+  height:21px;
+  flex:none
+}
+
 footer {
   border-top:1px solid var(--border);
   padding-top:1.3rem;
@@ -484,10 +492,6 @@ footer p {
 
 .section-nav a[aria-current="location"] {
   border-bottom-color:var(--teal)
-}
-
-.cv-link {
-  margin-top:2rem
 }
 
 .language-switch {
