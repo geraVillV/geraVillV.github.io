@@ -308,6 +308,10 @@ section>p,.about-copy {
   box-shadow:0 18px 35px rgba(36,55,70,.08)
 }
 
+.project-card + .project-card {
+  margin-top:1.5rem
+}
+
 .project-top {
   display:flex;
   justify-content:space-between;
